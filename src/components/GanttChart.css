@@ -1,0 +1,211 @@
+.gantt-wrapper {
+  width: 100%;
+  height: calc(100vh - 65px);
+  overflow: hidden;
+}
+
+.gantt-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.gantt-canvas {
+  position: relative;
+  min-height: 100%;
+}
+
+/* Header */
+.gantt-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.gantt-header-cell {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.gantt-header-cell.weekend {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.gantt-header-cell.today {
+  background: rgba(79, 134, 247, 0.1);
+}
+
+.day-name {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.day-number {
+  font-size: 11px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Grid */
+.gantt-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.gantt-grid-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid var(--border);
+  opacity: 0.4;
+}
+
+.gantt-grid-col.weekend {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.gantt-grid-col.today {
+  background: rgba(79, 134, 247, 0.05);
+}
+
+/* Today line */
+.gantt-today-line {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  background: var(--primary);
+  z-index: 5;
+  opacity: 0.6;
+  height: calc(100% - 60px);
+}
+
+/* Rows */
+.gantt-rows {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.gantt-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Bar */
+.gantt-bar {
+  position: absolute;
+  height: 36px;
+  border-radius: 6px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  transition: box-shadow 0.15s, transform 0.1s;
+  user-select: none;
+  z-index: 2;
+}
+
+.gantt-bar:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+  z-index: 3;
+}
+
+.gantt-bar.dragging {
+  cursor: grabbing;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+  opacity: 0.9;
+  z-index: 10;
+}
+
+/* Resize handles */
+.resize-handle {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 3;
+  border-radius: 6px;
+}
+
+.resize-handle:hover,
+.resize-handle:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.resize-left {
+  left: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.resize-right {
+  right: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Bar content */
+.bar-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  overflow: hidden;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.bar-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.bar-owners {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.bar-owner-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 600;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.bar-owner-more {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 2px;
+}
